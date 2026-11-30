@@ -62,7 +62,27 @@ function createApp() {
 
     res.status(200).json(booking);
   });
-  app.post('/bookings/:id/cancel', requireUser);
+  app.post('/bookings/:id/cancel', requireUser, (req, res) => {
+    const booking = bookings.find(
+      (item) => item.id === req.params.id,
+    );
+
+    if (!booking) {
+      return res.status(404).json({ error: 'BOOKING_NOT_FOUND' });
+    }
+
+    if (booking.userId !== req.userId) {
+      return res.status(403).json({ error: 'FORBIDDEN' });
+    }
+
+    if (booking.status === 'cancelled') {
+      return res.status(409).json({ error: 'ALREADY_CANCELLED' });
+    }
+
+    booking.status = 'cancelled';
+
+    res.status(200).json(booking);
+  });
 
   return app;
 }
