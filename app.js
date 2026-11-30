@@ -21,7 +21,9 @@ function createApp() {
     ]);
   });
 
-  app.get('/bookings', requireUser);
+  app.get('/bookings', requireUser, (req, res) => {
+    res.status(200).json([]);
+  });
   app.post('/bookings', requireUser);
   app.get('/bookings/:id', requireUser);
   app.post('/bookings/:id/cancel', requireUser);
