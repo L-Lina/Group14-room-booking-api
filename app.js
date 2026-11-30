@@ -24,7 +24,11 @@ function createApp() {
   });
 
   app.get('/bookings', requireUser, (req, res) => {
-    res.status(200).json([]);
+    const ownBookings = bookings.filter(
+      (booking) => booking.userId === req.userId,
+    );
+
+    res.status(200).json(ownBookings);
   });
 
   app.post('/bookings', requireUser, express.json(), (req, res) => {
