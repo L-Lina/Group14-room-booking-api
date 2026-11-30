@@ -1,4 +1,5 @@
 const express = require('express');
+const { parseUtcTimestamp } = require('./timestamp');
 
 function requireUser(req, res, next) {
   const userId = req.get('X-User-Id');
@@ -56,13 +57,19 @@ function createApp() {
       if (body.roomId !== 'room1' && body.roomId !== 'room2') {
         return res.status(404).json({ error: 'ROOM_NOT_FOUND' });
       }
+      const startTime = parseUtcTimestamp(body.startTime);
+      const endTime = parseUtcTimestamp(body.endTime);
+
+      if (startTime === null || endTime === null) {
+        return res.status(400).json({ error: 'INVALID_TIMESTAMP' });
+      }
 
       const booking = {
         id: `b${nextBookingId}`,
         roomId: body.roomId,
         userId: req.userId,
-        startTime: new Date(body.startTime).toISOString(),
-        endTime: new Date(body.endTime).toISOString(),
+        startTime,
+        endTime,
         status: 'active',
       };
 
