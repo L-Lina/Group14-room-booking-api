@@ -63,6 +63,18 @@ function createApp() {
       if (startTime === null || endTime === null) {
         return res.status(400).json({ error: 'INVALID_TIMESTAMP' });
       }
+      const startMilliseconds = Date.parse(startTime);
+      const endMilliseconds = Date.parse(endTime);
+
+      if (startMilliseconds >= endMilliseconds) {
+        return res.status(400).json({ error: 'INVALID_TIME_ORDER' });
+      }
+
+      const durationMilliseconds = endMilliseconds - startMilliseconds;
+
+      if (durationMilliseconds < 1800000 || durationMilliseconds > 7200000) {
+        return res.status(400).json({ error: 'INVALID_DURATION' });
+      }
 
       const booking = {
         id: `b${nextBookingId}`,
