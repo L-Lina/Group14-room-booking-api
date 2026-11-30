@@ -47,7 +47,21 @@ function createApp() {
     res.status(201).json(booking);
   });
 
-  app.get('/bookings/:id', requireUser);
+  app.get('/bookings/:id', requireUser, (req, res) => {
+    const booking = bookings.find(
+      (item) => item.id === req.params.id,
+    );
+
+    if (!booking) {
+      return res.status(404).json({ error: 'BOOKING_NOT_FOUND' });
+    }
+
+    if (booking.userId !== req.userId) {
+      return res.status(403).json({ error: 'FORBIDDEN' });
+    }
+
+    res.status(200).json(booking);
+  });
   app.post('/bookings/:id/cancel', requireUser);
 
   return app;
