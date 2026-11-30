@@ -13,6 +13,8 @@ function requireUser(req, res, next) {
 
 function createApp() {
   const app = express();
+  const bookings = [];
+  let nextBookingId = 1;
 
   app.get('/rooms', (req, res) => {
     res.status(200).json([
@@ -24,7 +26,23 @@ function createApp() {
   app.get('/bookings', requireUser, (req, res) => {
     res.status(200).json([]);
   });
-  app.post('/bookings', requireUser);
+
+  app.post('/bookings', requireUser, express.json(), (req, res) => {
+    const booking = {
+      id: `b${nextBookingId}`,
+      roomId: req.body.roomId,
+      userId: req.userId,
+      startTime: new Date(req.body.startTime).toISOString(),
+      endTime: new Date(req.body.endTime).toISOString(),
+      status: 'active',
+    };
+
+    bookings.push(booking);
+    nextBookingId += 1;
+
+    res.status(201).json(booking);
+  });
+
   app.get('/bookings/:id', requireUser);
   app.post('/bookings/:id/cancel', requireUser);
 
