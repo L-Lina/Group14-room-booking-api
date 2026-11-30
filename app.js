@@ -49,6 +49,13 @@ function createApp() {
       if (!validBody) {
         return res.status(400).json({ error: 'INVALID_BODY' });
       }
+      if (typeof body.roomId !== 'string' || body.roomId.length === 0) {
+        return res.status(400).json({ error: 'INVALID_ROOM_ID' });
+      }
+
+      if (body.roomId !== 'room1' && body.roomId !== 'room2') {
+        return res.status(404).json({ error: 'ROOM_NOT_FOUND' });
+      }
 
       const booking = {
         id: `b${nextBookingId}`,
