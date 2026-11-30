@@ -31,21 +31,40 @@ function createApp() {
     res.status(200).json(ownBookings);
   });
 
-  app.post('/bookings', requireUser, express.json(), (req, res) => {
-    const booking = {
-      id: `b${nextBookingId}`,
-      roomId: req.body.roomId,
-      userId: req.userId,
-      startTime: new Date(req.body.startTime).toISOString(),
-      endTime: new Date(req.body.endTime).toISOString(),
-      status: 'active',
-    };
+  app.post(
+    '/bookings',
+    requireUser,
+    express.json({ strict: false }),
+    (req, res) => {
+      const body = req.body;
+      const requiredFields = ['roomId', 'startTime', 'endTime'];
 
-    bookings.push(booking);
-    nextBookingId += 1;
+      const validBody =
+        body !== null &&
+        typeof body === 'object' &&
+        !Array.isArray(body) &&
+        Object.keys(body).length === requiredFields.length &&
+        requiredFields.every((field) => Object.hasOwn(body, field));
 
-    res.status(201).json(booking);
-  });
+      if (!validBody) {
+        return res.status(400).json({ error: 'INVALID_BODY' });
+      }
+
+      const booking = {
+        id: `b${nextBookingId}`,
+        roomId: body.roomId,
+        userId: req.userId,
+        startTime: new Date(body.startTime).toISOString(),
+        endTime: new Date(body.endTime).toISOString(),
+        status: 'active',
+      };
+
+      bookings.push(booking);
+      nextBookingId += 1;
+
+      res.status(201).json(booking);
+    },
+  );
 
   app.get('/bookings/:id', requireUser, (req, res) => {
     const booking = bookings.find(
@@ -62,6 +81,7 @@ function createApp() {
 
     res.status(200).json(booking);
   });
+
   app.post('/bookings/:id/cancel', requireUser, (req, res) => {
     const booking = bookings.find(
       (item) => item.id === req.params.id,
