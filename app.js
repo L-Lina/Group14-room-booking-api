@@ -1,5 +1,10 @@
 const express = require('express');
 const { parseUtcTimestamp } = require('./timestamp');
+const {
+  requireJsonContentType,
+  notFoundHandler,
+  jsonErrorHandler,
+} = require('./http-errors');
 
 function requireUser(req, res, next) {
   const userId = req.get('X-User-Id');
@@ -36,6 +41,7 @@ function createApp() {
     '/bookings',
     requireUser,
     express.json({ strict: false }),
+    requireJsonContentType,
     (req, res) => {
       const body = req.body;
       const requiredFields = ['roomId', 'startTime', 'endTime'];
@@ -140,6 +146,8 @@ function createApp() {
     res.status(200).json(booking);
   });
 
+  app.use(notFoundHandler);
+  app.use(jsonErrorHandler);
   return app;
 }
 
