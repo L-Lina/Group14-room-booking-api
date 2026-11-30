@@ -75,6 +75,16 @@ function createApp() {
       if (durationMilliseconds < 1800000 || durationMilliseconds > 7200000) {
         return res.status(400).json({ error: 'INVALID_DURATION' });
       }
+      const hasConflict = bookings.some((existing) =>
+        existing.status === 'active' &&
+        existing.roomId === body.roomId &&
+        startMilliseconds < Date.parse(existing.endTime) &&
+        endMilliseconds > Date.parse(existing.startTime)
+      );
+
+      if (hasConflict) {
+        return res.status(409).json({ error: 'BOOKING_CONFLICT' });
+      }
 
       const booking = {
         id: `b${nextBookingId}`,
