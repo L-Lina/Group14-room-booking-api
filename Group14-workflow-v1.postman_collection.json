@@ -1,0 +1,316 @@
+{
+  "info": {
+    "_postman_id": "a7b2ae94-ce97-4d5b-9641-a5bfebfde115",
+    "name": "Group14 Room Booking API",
+    "description": "Local API tests based on API_CONTRACT_v1.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60651008",
+    "_collection_link": "https://go.postman.co/collection/60651008-a7b2ae94-ce97-4d5b-9641-a5bfebfde115?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 List rooms",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Content-Type is JSON', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+              "});",
+              "pm.test('Rooms match the specification', function () {",
+              "  pm.expect(pm.response.json()).to.deep.equal([{id: 'room1'}, {id: 'room2'}]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/rooms",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "rooms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 Create booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Created booking matches the contract', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    id: 'b1',\r\n    roomId: 'room1',\r\n    userId: 'user1',\r\n    startTime: '2026-12-01T09:00:00.000Z',\r\n    endTime: '2026-12-01T10:00:00.000Z',\r\n    status: 'active'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"roomId\": \"room1\",\r\n  \"startTime\": \"2026-12-01T09:00:00Z\",\r\n  \"endTime\": \"2026-12-01T10:00:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 Get own booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Owner can retrieve the complete booking', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    id: 'b1',\r\n    roomId: 'room1',\r\n    userId: 'user1',\r\n    startTime: '2026-12-01T09:00:00.000Z',\r\n    endTime: '2026-12-01T10:00:00.000Z',\r\n    status: 'active'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user1"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/bookings/b1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings",
+            "b1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 Reject other user access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 403', function () {\r\n  pm.response.to.have.status(403);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Other user cannot access the booking', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    error: 'FORBIDDEN'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user2"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/bookings/b1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings",
+            "b1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 Cancel own booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Cancellation preserves all other booking fields', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    id: 'b1',\r\n    roomId: 'room1',\r\n    userId: 'user1',\r\n    startTime: '2026-12-01T09:00:00.000Z',\r\n    endTime: '2026-12-01T10:00:00.000Z',\r\n    status: 'cancelled'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user1"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/bookings/b1/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings",
+            "b1",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 List own booking history",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('List preserves the cancelled booking', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal([\r\n    {\r\n      id: 'b1',\r\n      roomId: 'room1',\r\n      userId: 'user1',\r\n      startTime: '2026-12-01T09:00:00.000Z',\r\n      endTime: '2026-12-01T10:00:00.000Z',\r\n      status: 'cancelled'\r\n    }\r\n  ]);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user1"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 Rebook cancelled interval",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Another user can rebook the cancelled interval', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    id: 'b2',\r\n    roomId: 'room1',\r\n    userId: 'user2',\r\n    startTime: '2026-12-01T09:00:00.000Z',\r\n    endTime: '2026-12-01T10:00:00.000Z',\r\n    status: 'active'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user2"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"roomId\": \"room1\",\r\n  \"startTime\": \"2026-12-01T09:00:00Z\",\r\n  \"endTime\": \"2026-12-01T10:00:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 Reject overlapping booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 409', function () {\r\n  pm.response.to.have.status(409);\r\n});\r\n\r\npm.test('Content-Type is JSON', function () {\r\n  pm.expect(pm.response.headers.get('Content-Type'))\r\n    .to.include('application/json');\r\n});\r\n\r\npm.test('Active rebooking blocks overlapping requests', function () {\r\n  pm.expect(pm.response.json()).to.deep.equal({\r\n    error: 'BOOKING_CONFLICT'\r\n  });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "user1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"roomId\": \"room1\",\r\n  \"startTime\": \"2026-12-01T09:30:00Z\",\r\n  \"endTime\": \"2026-12-01T10:30:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bookings"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ]
+}
