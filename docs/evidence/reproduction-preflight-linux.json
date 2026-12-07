@@ -1,0 +1,28 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "kind": "cohort Jest preflight, not a full mutation rerun",
+  "results": [
+    {
+      "cohort": "baseline28",
+      "tests": 28,
+      "passed": 28,
+      "suites": 7,
+      "success": true
+    },
+    {
+      "cohort": "enhanced128",
+      "tests": 128,
+      "passed": 128,
+      "suites": 14,
+      "success": true
+    },
+    {
+      "cohort": "followup135",
+      "tests": 135,
+      "passed": 135,
+      "suites": 15,
+      "success": true
+    }
+  ]
+}
