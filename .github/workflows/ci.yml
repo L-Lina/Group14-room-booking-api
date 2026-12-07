@@ -33,7 +33,7 @@ jobs:
         run: npm test -- --coverage --collectCoverageFrom=app.js --collectCoverageFrom=timestamp.js --collectCoverageFrom=http-errors.js --coverageDirectory=coverage --coverageReporters=text --coverageReporters=html --coverageReporters=json-summary --no-color
       - name: Preserve coverage artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: coverage-${{ matrix.os }}
           path: coverage/
