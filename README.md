@@ -20,7 +20,7 @@ From the repository directory:
 npm ci --ignore-scripts --no-audit --no-fund
 ```
 
-The test/server paths do not require the optional native watcher install script. The Linux verification used this installation command; CI execution must still be observed after the repository is published.
+The test/server paths do not require the optional native watcher install script. This installation command succeeded in the Linux preflight and in GitHub Actions on Ubuntu and Windows.
 
 ## Run automated tests
 
@@ -126,9 +126,9 @@ See `evidence/` for Windows raw results, `evidence-analysis/MUTATION_ANALYSIS_v1
 
 ## CI and project management status
 
-`.github/workflows/ci.yml` configures Jest/coverage on Ubuntu and Windows for pushes, pull requests and manual dispatch. It has not yet been verified on GitHub. No CI badge or successful cloud run is claimed before observing a real run.
+`.github/workflows/ci.yml` configures Jest/coverage on Ubuntu and Windows for pushes, pull requests and manual dispatch. GitHub Actions passed on Ubuntu and Windows for commit beb75d7, with both push and pull_request triggers. The pull_request run https://github.com/L-Lina/Group14-room-booking-api/actions/runs/47762672731 produced coverage-ubuntu-latest and coverage-windows-latest artifacts.
 
-The GitHub repository is https://github.com/L-Lina/Group14-room-booking-api and current documentation/CI work is tracked in Issue #1. PR self-review, verified cloud CI, a documented safe-refactoring example, final report, slides and backup demo video remain to be completed. Future Issues/PRs should document current work; do not reconstruct or backdate earlier online activity.
+The GitHub repository is https://github.com/L-Lina/Group14-room-booking-api and current documentation/CI work is tracked in Issue #1. PR review and merge, a documented safe-refactoring example, final report, slides and backup demo video remain to be completed. Future Issues/PRs should document current work; do not reconstruct or backdate earlier online activity.
 
 ## AI use
 
