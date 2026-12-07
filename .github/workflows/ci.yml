@@ -1,0 +1,41 @@
+name: API tests and coverage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Jest on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Record runtime
+        run: node --version
+      - name: Record npm
+        run: npm --version
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run Jest and coverage
+        run: npm test -- --coverage --collectCoverageFrom=app.js --collectCoverageFrom=timestamp.js --collectCoverageFrom=http-errors.js --coverageDirectory=coverage --coverageReporters=text --coverageReporters=html --coverageReporters=json-summary --no-color
+      - name: Preserve coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-${{ matrix.os }}
+          path: coverage/
+          if-no-files-found: warn
+          retention-days: 30
