@@ -1,0 +1,72 @@
+FAIL ./mutation-followup.test.js
+  ● Mutation-guided follow-up: request contract › rejects a substituted roomId key even when there are exactly three keys
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "error": "INVALID_BODY",
+    +   "error": "INVALID_ROOM_ID",
+      }
+
+      26 |         .send(body);
+      27 |       expect(rejected.status).toBe(400);
+    > 28 |       expect(rejected.body).toEqual({ error: 'INVALID_BODY' });
+         |                             ^
+      29 |
+      30 |       const listed = await request(app).get('/bookings').set('X-User-Id', 'user1');
+      31 |       expect(listed.status).toBe(200);
+
+      at toEqual (mutation-followup.test.js:28:29)
+
+  ● Mutation-guided follow-up: request contract › rejects a substituted startTime key even when there are exactly three keys
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "error": "INVALID_BODY",
+    +   "error": "INVALID_TIMESTAMP",
+      }
+
+      26 |         .send(body);
+      27 |       expect(rejected.status).toBe(400);
+    > 28 |       expect(rejected.body).toEqual({ error: 'INVALID_BODY' });
+         |                             ^
+      29 |
+      30 |       const listed = await request(app).get('/bookings').set('X-User-Id', 'user1');
+      31 |       expect(listed.status).toBe(200);
+
+      at toEqual (mutation-followup.test.js:28:29)
+
+  ● Mutation-guided follow-up: request contract › rejects a substituted endTime key even when there are exactly three keys
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "error": "INVALID_BODY",
+    +   "error": "INVALID_TIMESTAMP",
+      }
+
+      26 |         .send(body);
+      27 |       expect(rejected.status).toBe(400);
+    > 28 |       expect(rejected.body).toEqual({ error: 'INVALID_BODY' });
+         |                             ^
+      29 |
+      30 |       const listed = await request(app).get('/bookings').set('X-User-Id', 'user1');
+      31 |       expect(listed.status).toBe(200);
+
+      at toEqual (mutation-followup.test.js:28:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 4 passed, 7 total
+Snapshots:   0 total
+Time:        0.517 s, estimated 1 s
+Ran all test suites within paths "mutation-followup.test.js".

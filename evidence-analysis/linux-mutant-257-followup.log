@@ -1,0 +1,22 @@
+FAIL ./mutation-followup.test.js
+  ● Mutation-guided follow-up: exported helper contracts › rejects a boxed timestamp string because the input must be a primitive string
+
+    expect(received).toBeNull()
+
+    Received: "2026-12-01T09:00:00.000Z"
+
+      64 | describe('Mutation-guided follow-up: exported helper contracts', () => {
+      65 |   test('rejects a boxed timestamp string because the input must be a primitive string', () => {
+    > 66 |     expect(parseUtcTimestamp(new String(validInput.startTime))).toBeNull();
+         |                                                                 ^
+      67 |   });
+      68 |
+      69 |   test('forwards a non-JSON-parse error unchanged without writing a response', () => {
+
+      at Object.toBeNull (mutation-followup.test.js:66:65)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.377 s, estimated 1 s
+Ran all test suites within paths "mutation-followup.test.js".

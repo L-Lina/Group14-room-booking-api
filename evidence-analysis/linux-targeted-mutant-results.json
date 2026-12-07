@@ -1,0 +1,38 @@
+[
+  {
+    "id": "61",
+    "file": "app.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  },
+  {
+    "id": "211",
+    "file": "http-errors.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  },
+  {
+    "id": "254",
+    "file": "timestamp.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  },
+  {
+    "id": "257",
+    "file": "timestamp.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  },
+  {
+    "id": "226",
+    "file": "http-errors.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  },
+  {
+    "id": "233",
+    "file": "http-errors.js",
+    "exitCode": 1,
+    "caughtByFollowup": true
+  }
+]

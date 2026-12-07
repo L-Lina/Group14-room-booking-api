@@ -1,0 +1,23 @@
+FAIL ./mutation-followup.test.js
+  ● Mutation-guided follow-up: request contract › accepts the supported JSON media type with formatting: application/json ; charset=utf-8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 415
+
+      50 |       .set('Content-Type', contentType)
+      51 |       .send(JSON.stringify(validInput));
+    > 52 |     expect(response.status).toBe(201);
+         |                             ^
+      53 |     expect(response.body).toEqual({
+      54 |       id: 'b1',
+      55 |       roomId: 'room1',
+
+      at toBe (mutation-followup.test.js:52:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.488 s, estimated 1 s
+Ran all test suites within paths "mutation-followup.test.js".

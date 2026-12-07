@@ -1,0 +1,271 @@
+﻿file,id,line,column,mutator,replacement,baseline,enhanced,killedBy
+app.js,0,9,38,BlockStatement,{},Timeout,Timeout,
+app.js,1,10,26,StringLiteral,"""""",Killed,Killed,0
+app.js,2,12,7,ConditionalExpression,true,Killed,Killed,0
+app.js,3,12,7,ConditionalExpression,false,Killed,Killed,31
+app.js,4,12,7,LogicalOperator,userId !== 'user1' || userId !== 'user2',Killed,Killed,24
+app.js,5,12,7,ConditionalExpression,true,Killed,Killed,24
+app.js,6,12,7,EqualityOperator,userId === 'user1',Killed,Killed,24
+app.js,7,12,18,StringLiteral,"""""",Killed,Killed,24
+app.js,8,12,29,ConditionalExpression,true,Killed,Killed,0
+app.js,9,12,29,EqualityOperator,userId === 'user2',Killed,Killed,0
+app.js,10,12,40,StringLiteral,"""""",Killed,Killed,0
+app.js,11,12,49,BlockStatement,{},Killed,Killed,31
+app.js,12,13,33,ObjectLiteral,{},Killed,Killed,116
+app.js,13,13,42,StringLiteral,"""""",Killed,Killed,116
+app.js,14,17,3,CallExpression,;,Timeout,Timeout,
+app.js,15,20,22,BlockStatement,{},Killed,Killed,0
+app.js,16,22,20,ArrayDeclaration,"[""Stryker was here""]",Survived,Survived,
+app.js,18,25,11,StringLiteral,"""""",Killed,Killed,127
+app.js,19,25,35,BlockStatement,{},Killed,Killed,127
+app.js,21,26,26,ArrayDeclaration,[],Killed,Killed,127
+app.js,22,27,7,ObjectLiteral,{},Killed,Killed,127
+app.js,23,27,13,StringLiteral,"""""",Killed,Killed,127
+app.js,24,28,7,ObjectLiteral,{},Killed,Killed,127
+app.js,25,28,13,StringLiteral,"""""",Killed,Killed,127
+app.js,27,32,11,StringLiteral,"""""",Killed,Killed,0
+app.js,28,32,51,BlockStatement,{},Timeout,Timeout,
+app.js,29,33,25,MethodExpression,bookings,Killed,Killed,0
+app.js,30,34,7,ArrowFunction,() => undefined,Killed,Killed,0
+app.js,31,34,20,ConditionalExpression,true,Killed,Killed,0
+app.js,32,34,20,ConditionalExpression,false,Killed,Killed,0
+app.js,33,34,20,EqualityOperator,booking.userId !== req.userId,Killed,Killed,0
+app.js,34,37,5,CallExpression,;,Timeout,Timeout,
+app.js,36,41,5,StringLiteral,"""""",Killed,Killed,0
+app.js,37,43,18,ObjectLiteral,{},Survived,Killed,103
+app.js,38,43,28,BooleanLiteral,true,Survived,Killed,103
+app.js,39,45,19,BlockStatement,{},Timeout,Timeout,
+app.js,40,47,30,ArrayDeclaration,[],Killed,Killed,97
+app.js,41,47,31,StringLiteral,"""""",Killed,Killed,97
+app.js,42,47,41,StringLiteral,"""""",Killed,Killed,97
+app.js,43,47,54,StringLiteral,"""""",Killed,Killed,97
+app.js,44,50,9,ConditionalExpression,true,Survived,Killed,97
+app.js,45,50,9,ConditionalExpression,false,Killed,Killed,97
+app.js,46,50,9,LogicalOperator,"body !== null && typeof body === 'object' && !Array.isArray(body) && Object.keys(body).length === requiredFields.length || requiredFields.every(field => Object.hasOwn(body, field))",Survived,Killed,101
+app.js,47,50,9,ConditionalExpression,true,Survived,Killed,101
+app.js,48,50,9,LogicalOperator,body !== null && typeof body === 'object' && !Array.isArray(body) || Object.keys(body).length === requiredFields.length,Survived,Killed,101
+app.js,49,50,9,ConditionalExpression,true,Survived,Killed,103
+app.js,50,50,9,LogicalOperator,body !== null && typeof body === 'object' || !Array.isArray(body),Survived,Killed,103
+app.js,51,50,9,ConditionalExpression,true,Survived,Killed,103
+app.js,52,50,9,LogicalOperator,body !== null || typeof body === 'object',Survived,Killed,103
+app.js,53,50,9,ConditionalExpression,true,Survived,Killed,103
+app.js,54,50,9,EqualityOperator,body === null,Killed,Killed,97
+app.js,55,51,9,ConditionalExpression,true,Survived,Survived,
+app.js,56,51,9,EqualityOperator,typeof body !== 'object',Killed,Killed,0
+app.js,57,51,25,StringLiteral,"""""",Killed,Killed,0
+app.js,58,52,9,BooleanLiteral,Array.isArray(body),Killed,Killed,0
+app.js,59,53,9,ConditionalExpression,true,Survived,Killed,101
+app.js,60,53,9,EqualityOperator,Object.keys(body).length !== requiredFields.length,Killed,Killed,97
+app.js,61,54,9,MethodExpression,"requiredFields.some(field => Object.hasOwn(body, field))",Survived,Survived,
+app.js,62,54,30,ArrowFunction,() => undefined,Killed,Killed,45
+app.js,63,56,11,BooleanLiteral,validBody,Killed,Killed,45
+app.js,64,56,11,ConditionalExpression,true,Killed,Killed,45
+app.js,65,56,11,ConditionalExpression,false,Survived,Killed,30
+app.js,66,56,23,BlockStatement,{},NoCoverage,Killed,30
+app.js,67,57,37,ObjectLiteral,{},NoCoverage,Killed,30
+app.js,68,57,46,StringLiteral,"""""",NoCoverage,Killed,30
+app.js,69,59,11,ConditionalExpression,true,Killed,Killed,24
+app.js,70,59,11,ConditionalExpression,false,Survived,Killed,105
+app.js,71,59,11,LogicalOperator,typeof body.roomId !== 'string' && body.roomId.length === 0,Survived,Killed,105
+app.js,72,59,11,ConditionalExpression,false,Survived,Killed,106
+app.js,73,59,11,EqualityOperator,typeof body.roomId === 'string',Killed,Killed,105
+app.js,74,59,34,StringLiteral,"""""",Killed,Killed,45
+app.js,75,59,46,ConditionalExpression,false,Survived,Killed,105
+app.js,76,59,46,EqualityOperator,body.roomId.length !== 0,Killed,Killed,105
+app.js,77,59,72,BlockStatement,{},NoCoverage,Killed,105
+app.js,78,60,37,ObjectLiteral,{},NoCoverage,Killed,105
+app.js,79,60,46,StringLiteral,"""""",NoCoverage,Killed,105
+app.js,80,63,11,ConditionalExpression,true,Killed,Killed,45
+app.js,81,63,11,ConditionalExpression,false,Survived,Killed,111
+app.js,82,63,11,LogicalOperator,body.roomId !== 'room1' || body.roomId !== 'room2',Killed,Killed,105
+app.js,83,63,11,ConditionalExpression,true,Killed,Killed,105
+app.js,84,63,11,EqualityOperator,body.roomId === 'room1',Killed,Killed,105
+app.js,85,63,27,StringLiteral,"""""",Killed,Killed,105
+app.js,86,63,38,ConditionalExpression,true,NoCoverage,Killed,11
+app.js,87,63,38,EqualityOperator,body.roomId === 'room2',NoCoverage,Killed,11
+app.js,88,63,54,StringLiteral,"""""",NoCoverage,Killed,11
+app.js,89,63,63,BlockStatement,{},NoCoverage,Killed,111
+app.js,90,64,37,ObjectLiteral,{},NoCoverage,Killed,111
+app.js,91,64,46,StringLiteral,"""""",NoCoverage,Killed,111
+app.js,92,69,11,ConditionalExpression,true,Killed,Killed,45
+app.js,93,69,11,ConditionalExpression,false,Survived,Killed,45
+app.js,94,69,11,LogicalOperator,startTime === null && endTime === null,Survived,Killed,45
+app.js,95,69,11,ConditionalExpression,false,Survived,Killed,45
+app.js,96,69,11,EqualityOperator,startTime !== null,Killed,Killed,45
+app.js,97,69,33,ConditionalExpression,false,Survived,Killed,60
+app.js,98,69,33,EqualityOperator,endTime !== null,Killed,Killed,45
+app.js,99,69,51,BlockStatement,{},NoCoverage,Killed,45
+app.js,100,70,37,ObjectLiteral,{},NoCoverage,Killed,45
+app.js,101,70,46,StringLiteral,"""""",NoCoverage,Killed,45
+app.js,102,75,11,ConditionalExpression,true,Killed,Killed,45
+app.js,103,75,11,ConditionalExpression,false,Survived,Killed,78
+app.js,104,75,11,EqualityOperator,startMilliseconds > endMilliseconds,Survived,Killed,80
+app.js,105,75,11,EqualityOperator,startMilliseconds < endMilliseconds,Killed,Killed,78
+app.js,106,75,49,BlockStatement,{},NoCoverage,Killed,78
+app.js,107,76,37,ObjectLiteral,{},NoCoverage,Killed,78
+app.js,108,76,46,StringLiteral,"""""",NoCoverage,Killed,78
+app.js,109,79,36,ArithmeticOperator,endMilliseconds + startMilliseconds,Killed,Killed,45
+app.js,110,81,11,ConditionalExpression,true,Killed,Killed,45
+app.js,111,81,11,ConditionalExpression,false,Survived,Killed,81
+app.js,112,81,11,LogicalOperator,durationMilliseconds < 1800000 && durationMilliseconds > 7200000,Survived,Killed,81
+app.js,113,81,11,ConditionalExpression,false,Survived,Killed,81
+app.js,114,81,11,EqualityOperator,durationMilliseconds <= 1800000,Survived,Killed,84
+app.js,115,81,11,EqualityOperator,durationMilliseconds >= 1800000,Killed,Killed,0
+app.js,116,81,45,ConditionalExpression,false,Survived,Killed,83
+app.js,117,81,45,EqualityOperator,durationMilliseconds >= 7200000,Survived,Killed,87
+app.js,118,81,45,EqualityOperator,durationMilliseconds <= 7200000,Killed,Killed,0
+app.js,119,81,77,BlockStatement,{},NoCoverage,Killed,81
+app.js,120,82,37,ObjectLiteral,{},NoCoverage,Killed,81
+app.js,121,82,46,StringLiteral,"""""",NoCoverage,Killed,81
+app.js,122,84,27,MethodExpression,bookings.every(existing => existing.status === 'active' && existing.roomId === body.roomId && startMilliseconds < Date.parse(existing.endTime) && endMilliseconds > Date.parse(existing.startTime)),Killed,Killed,45
+app.js,123,84,41,ArrowFunction,() => undefined,Survived,Killed,0
+app.js,124,85,9,ConditionalExpression,true,NoCoverage,Killed,0
+app.js,125,85,9,ConditionalExpression,false,NoCoverage,Killed,0
+app.js,126,85,9,LogicalOperator,existing.status === 'active' && existing.roomId === body.roomId && startMilliseconds < Date.parse(existing.endTime) || endMilliseconds > Date.parse(existing.startTime),NoCoverage,Killed,0
+app.js,127,85,9,ConditionalExpression,true,NoCoverage,Killed,0
+app.js,128,85,9,LogicalOperator,existing.status === 'active' && existing.roomId === body.roomId || startMilliseconds < Date.parse(existing.endTime),NoCoverage,Killed,0
+app.js,129,85,9,ConditionalExpression,true,NoCoverage,Killed,11
+app.js,130,85,9,LogicalOperator,existing.status === 'active' || existing.roomId === body.roomId,NoCoverage,Killed,11
+app.js,131,85,9,ConditionalExpression,true,NoCoverage,Killed,89
+app.js,132,85,9,EqualityOperator,existing.status !== 'active',NoCoverage,Killed,89
+app.js,133,85,29,StringLiteral,"""""",NoCoverage,Killed,0
+app.js,134,86,9,ConditionalExpression,true,NoCoverage,Killed,11
+app.js,135,86,9,EqualityOperator,existing.roomId !== body.roomId,NoCoverage,Killed,0
+app.js,136,87,9,ConditionalExpression,true,NoCoverage,Killed,0
+app.js,137,87,9,EqualityOperator,startMilliseconds <= Date.parse(existing.endTime),NoCoverage,Killed,8
+app.js,138,87,9,EqualityOperator,startMilliseconds >= Date.parse(existing.endTime),NoCoverage,Killed,0
+app.js,139,88,9,ConditionalExpression,true,NoCoverage,Killed,7
+app.js,140,88,9,EqualityOperator,endMilliseconds >= Date.parse(existing.startTime),NoCoverage,Killed,7
+app.js,141,88,9,EqualityOperator,endMilliseconds <= Date.parse(existing.startTime),NoCoverage,Killed,0
+app.js,142,91,11,ConditionalExpression,true,Killed,Killed,0
+app.js,143,91,11,ConditionalExpression,false,Survived,Killed,0
+app.js,144,91,24,BlockStatement,{},NoCoverage,Killed,0
+app.js,145,92,37,ObjectLiteral,{},NoCoverage,Killed,0
+app.js,146,92,46,StringLiteral,"""""",NoCoverage,Killed,0
+app.js,147,95,23,ObjectLiteral,{},Killed,Killed,0
+app.js,148,96,13,StringLiteral,``,Killed,Killed,45
+app.js,149,101,17,StringLiteral,"""""",Killed,Killed,75
+app.js,150,104,7,CallExpression,;,Killed,Killed,0
+app.js,151,105,7,AssignmentOperator,nextBookingId -= 1,Survived,Killed,0
+app.js,152,107,7,CallExpression,;,Timeout,Timeout,
+app.js,154,111,11,StringLiteral,"""""",Killed,Killed,7
+app.js,155,111,55,BlockStatement,{},Timeout,Timeout,
+app.js,156,113,7,ArrowFunction,() => undefined,Killed,Killed,7
+app.js,157,113,17,ConditionalExpression,true,Killed,Killed,93
+app.js,158,113,17,ConditionalExpression,false,Killed,Killed,91
+app.js,159,113,17,EqualityOperator,item.id !== req.params.id,Killed,Killed,91
+app.js,160,116,9,BooleanLiteral,booking,Killed,Killed,91
+app.js,161,116,9,ConditionalExpression,true,Killed,Killed,91
+app.js,162,116,9,ConditionalExpression,false,Killed,Killed,93
+app.js,163,116,19,BlockStatement,{},Killed,Killed,93
+app.js,164,117,35,ObjectLiteral,{},Killed,Killed,93
+app.js,165,117,44,StringLiteral,"""""",Killed,Killed,93
+app.js,166,120,9,ConditionalExpression,true,Killed,Killed,91
+app.js,167,120,9,ConditionalExpression,false,Killed,Killed,92
+app.js,168,120,9,EqualityOperator,booking.userId === req.userId,Killed,Killed,91
+app.js,169,120,40,BlockStatement,{},Killed,Killed,92
+app.js,170,121,35,ObjectLiteral,{},Killed,Killed,92
+app.js,171,121,44,StringLiteral,"""""",Killed,Killed,92
+app.js,172,124,5,CallExpression,;,Timeout,Timeout,
+app.js,174,127,12,StringLiteral,"""""",Killed,Killed,37
+app.js,175,127,63,BlockStatement,{},Timeout,Timeout,
+app.js,176,129,7,ArrowFunction,() => undefined,Killed,Killed,37
+app.js,177,129,17,ConditionalExpression,true,Killed,Killed,39
+app.js,178,129,17,ConditionalExpression,false,Killed,Killed,37
+app.js,179,129,17,EqualityOperator,item.id !== req.params.id,Killed,Killed,37
+app.js,180,132,9,BooleanLiteral,booking,Killed,Killed,37
+app.js,181,132,9,ConditionalExpression,true,Killed,Killed,37
+app.js,182,132,9,ConditionalExpression,false,Killed,Killed,39
+app.js,183,132,19,BlockStatement,{},Killed,Killed,39
+app.js,184,133,35,ObjectLiteral,{},Killed,Killed,39
+app.js,185,133,44,StringLiteral,"""""",Killed,Killed,39
+app.js,186,136,9,ConditionalExpression,true,Killed,Killed,37
+app.js,187,136,9,ConditionalExpression,false,Killed,Killed,38
+app.js,188,136,9,EqualityOperator,booking.userId === req.userId,Killed,Killed,37
+app.js,189,136,40,BlockStatement,{},Killed,Killed,38
+app.js,190,137,35,ObjectLiteral,{},Killed,Killed,38
+app.js,191,137,44,StringLiteral,"""""",Killed,Killed,38
+app.js,192,140,9,ConditionalExpression,true,Killed,Killed,37
+app.js,193,140,9,ConditionalExpression,false,Killed,Killed,40
+app.js,194,140,9,EqualityOperator,booking.status !== 'cancelled',Killed,Killed,37
+app.js,195,140,28,StringLiteral,"""""",Killed,Killed,40
+app.js,196,140,41,BlockStatement,{},Killed,Killed,40
+app.js,197,141,35,ObjectLiteral,{},Killed,Killed,40
+app.js,198,141,44,StringLiteral,"""""",Killed,Killed,40
+app.js,199,144,22,StringLiteral,"""""",Killed,Killed,37
+app.js,200,146,5,CallExpression,;,Timeout,Timeout,
+app.js,201,149,3,CallExpression,;,Survived,Killed,33
+app.js,202,150,3,CallExpression,;,Survived,Killed,24
+app.js,203,154,18,ObjectLiteral,{},Killed,Killed,45
+http-errors.js,204,1,49,BlockStatement,{},Timeout,Timeout,
+http-errors.js,205,2,23,ConditionalExpression,true,Killed,Killed,24
+http-errors.js,206,2,23,ConditionalExpression,false,Killed,Killed,24
+http-errors.js,207,2,23,LogicalOperator,req.get('Content-Type') && '',Killed,Killed,24
+http-errors.js,208,2,31,StringLiteral,"""""",Killed,Killed,24
+http-errors.js,209,2,50,StringLiteral,"""Stryker was here!""",NoCoverage,Survived,
+http-errors.js,210,3,21,MethodExpression,contentType.split(';')[0].trim().toUpperCase(),Killed,Killed,45
+http-errors.js,211,3,21,MethodExpression,contentType.split(';')[0],Survived,Survived,
+http-errors.js,212,3,39,StringLiteral,"""""",Killed,Killed,45
+http-errors.js,213,5,7,ConditionalExpression,true,Killed,Killed,45
+http-errors.js,214,5,7,ConditionalExpression,false,Survived,Killed,27
+http-errors.js,215,5,7,EqualityOperator,mediaType === 'application/json',Killed,Killed,24
+http-errors.js,216,5,21,StringLiteral,"""""",Killed,Killed,24
+http-errors.js,217,5,41,BlockStatement,{},NoCoverage,Killed,27
+http-errors.js,218,6,33,ObjectLiteral,{},NoCoverage,Killed,27
+http-errors.js,219,6,42,StringLiteral,"""""",NoCoverage,Killed,27
+http-errors.js,220,9,3,CallExpression,;,Timeout,Timeout,
+http-errors.js,221,12,36,BlockStatement,{},NoCoverage,Timeout,
+http-errors.js,223,13,24,ObjectLiteral,{},NoCoverage,Killed,33
+http-errors.js,224,13,33,StringLiteral,"""""",NoCoverage,Killed,33
+http-errors.js,225,16,48,BlockStatement,{},NoCoverage,Timeout,
+http-errors.js,226,17,7,ConditionalExpression,true,NoCoverage,Survived,
+http-errors.js,227,17,7,ConditionalExpression,false,NoCoverage,Killed,24
+http-errors.js,228,17,7,EqualityOperator,err.type !== 'entity.parse.failed',NoCoverage,Killed,24
+http-errors.js,229,17,20,StringLiteral,"""""",NoCoverage,Killed,24
+http-errors.js,230,17,43,BlockStatement,{},NoCoverage,Killed,24
+http-errors.js,231,18,33,ObjectLiteral,{},NoCoverage,Killed,24
+http-errors.js,232,18,42,StringLiteral,"""""",NoCoverage,Killed,24
+http-errors.js,233,21,3,CallExpression,;,NoCoverage,NoCoverage,
+http-errors.js,234,24,18,ObjectLiteral,{},Killed,Killed,45
+timestamp.js,235,2,3,Regex,/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Survived,Survived,
+timestamp.js,236,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z/,Survived,Survived,
+timestamp.js,237,2,3,Regex,/^\d-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,238,2,3,Regex,/^\D{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,239,2,3,Regex,/^\d{4}-\d-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,240,2,3,Regex,/^\d{4}-\D{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,241,2,3,Regex,/^\d{4}-\d{2}-\dT\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,242,2,3,Regex,/^\d{4}-\d{2}-\D{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,243,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,244,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\D{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,245,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,246,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\D{2}:\d{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,247,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,248,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\D{2}(?:\.\d{3})?Z$/,Killed,Killed,45
+timestamp.js,249,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})Z$/,Killed,Killed,45
+timestamp.js,250,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d)?Z$/,Survived,Killed,76
+timestamp.js,251,2,3,Regex,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\D{3})?Z$/,Survived,Killed,76
+timestamp.js,252,4,35,BlockStatement,{},Killed,Killed,45
+timestamp.js,253,5,7,ConditionalExpression,true,Killed,Killed,45
+timestamp.js,254,5,7,ConditionalExpression,false,Survived,Survived,
+timestamp.js,255,5,7,EqualityOperator,typeof value === 'string',Killed,Killed,45
+timestamp.js,256,5,24,StringLiteral,"""""",Killed,Killed,45
+timestamp.js,257,5,34,BlockStatement,{},NoCoverage,Survived,
+timestamp.js,258,9,7,BooleanLiteral,UTC_TIMESTAMP_PATTERN.test(value),Killed,Killed,0
+timestamp.js,259,9,7,ConditionalExpression,true,Killed,Killed,45
+timestamp.js,260,9,7,ConditionalExpression,false,Survived,Survived,
+timestamp.js,261,9,43,BlockStatement,{},NoCoverage,Survived,
+timestamp.js,262,15,7,BooleanLiteral,Number.isFinite(date.getTime()),Killed,Killed,0
+timestamp.js,263,15,7,ConditionalExpression,true,Killed,Killed,45
+timestamp.js,264,15,7,ConditionalExpression,false,Survived,Killed,57
+timestamp.js,265,15,41,BlockStatement,{},NoCoverage,Killed,57
+timestamp.js,266,19,21,ConditionalExpression,true,Survived,Killed,76
+timestamp.js,267,19,21,ConditionalExpression,false,Killed,Killed,45
+timestamp.js,268,19,21,EqualityOperator,value.length !== 20,Killed,Killed,45
+timestamp.js,269,20,7,StringLiteral,``,Killed,Killed,45
+timestamp.js,270,20,10,MethodExpression,value,Killed,Killed,45
+timestamp.js,271,20,25,UnaryOperator,+1,Killed,Killed,45
+timestamp.js,272,23,7,ConditionalExpression,true,Killed,Killed,45
+timestamp.js,273,23,7,ConditionalExpression,false,Survived,Killed,55
+timestamp.js,274,23,7,EqualityOperator,date.toISOString() === canonical,Killed,Killed,45
+timestamp.js,275,23,41,BlockStatement,{},NoCoverage,Killed,55
+timestamp.js,276,30,18,ObjectLiteral,{},Killed,Killed,45

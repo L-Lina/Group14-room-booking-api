@@ -1,0 +1,23 @@
+FAIL ./mutation-followup.test.js
+  ● Mutation-guided follow-up: exported helper contracts › forwards a non-JSON-parse error unchanged without writing a response
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      76 |     const next = jest.fn();
+      77 |     jsonErrorHandler(err, req, res, next);
+    > 78 |     expect(next).toHaveBeenCalledTimes(1);
+         |                  ^
+      79 |     expect(next).toHaveBeenCalledWith(err);
+      80 |     expect(res.status).not.toHaveBeenCalled();
+      81 |     expect(res.json).not.toHaveBeenCalled();
+
+      at Object.toHaveBeenCalledTimes (mutation-followup.test.js:78:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.362 s, estimated 1 s
+Ran all test suites within paths "mutation-followup.test.js".
