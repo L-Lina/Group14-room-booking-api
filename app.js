@@ -108,7 +108,7 @@ function createApp() {
     },
   );
 
-  app.get('/bookings/:id', requireUser, (req, res) => {
+  function requireOwnedBooking(req, res, next) {
     const booking = bookings.find(
       (item) => item.id === req.params.id,
     );
@@ -120,22 +120,19 @@ function createApp() {
     if (booking.userId !== req.userId) {
       return res.status(403).json({ error: 'FORBIDDEN' });
     }
+
+    req.booking = booking;
+    next();
+  }
+
+  app.get('/bookings/:id', requireUser, requireOwnedBooking, (req, res) => {
+    const { booking } = req;
 
     res.status(200).json(booking);
   });
 
-  app.post('/bookings/:id/cancel', requireUser, (req, res) => {
-    const booking = bookings.find(
-      (item) => item.id === req.params.id,
-    );
-
-    if (!booking) {
-      return res.status(404).json({ error: 'BOOKING_NOT_FOUND' });
-    }
-
-    if (booking.userId !== req.userId) {
-      return res.status(403).json({ error: 'FORBIDDEN' });
-    }
+  app.post('/bookings/:id/cancel', requireUser, requireOwnedBooking, (req, res) => {
+    const { booking } = req;
 
     if (booking.status === 'cancelled') {
       return res.status(409).json({ error: 'ALREADY_CANCELLED' });
